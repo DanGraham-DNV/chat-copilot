@@ -147,6 +147,27 @@ internal static class KernelMemoryClientExtensions
         await memoryClient.ImportDocumentAsync(uploadRequest, cancellationToken: cancellationToken);
     }
 
+    public static async Task StoreWebPageAsync(
+        this IKernelMemory memoryClient,
+        string indexName,
+        string documentId,
+        string chatId,
+        string memoryName,
+        string url,
+        CancellationToken cancellationToken = default)
+    {
+        TagCollection tags = new();
+        tags.Add(MemoryTags.TagChatId, chatId);
+        tags.Add(MemoryTags.TagMemory, memoryName);
+
+        await memoryClient.ImportWebPageAsync(
+            url: url,
+            documentId: documentId,
+            tags: tags,
+            index: indexName,
+            steps: s_pipelineSteps);
+    }
+
     public static Task StoreMemoryAsync(
         this IKernelMemory memoryClient,
         string indexName,

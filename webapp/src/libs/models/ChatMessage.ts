@@ -47,6 +47,7 @@ export enum UserFeedback {
 export interface Citation {
     link: string;
     sourceName: string;
+    sourceUrl: string;
     snippet: string;
     relevanceScore: number;
 }

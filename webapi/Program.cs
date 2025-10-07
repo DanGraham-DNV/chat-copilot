@@ -2,9 +2,11 @@
 
 using System.Diagnostics;
 using System.Text.Json;
+using CopilotChat.Shared;
 using CopilotChat.WebApi.Extensions;
 using CopilotChat.WebApi.Hubs;
 using CopilotChat.WebApi.Services;
+using CopilotChat.WebApi.Utilities;
 using Microsoft.ApplicationInsights.Extensibility;
 using Microsoft.ApplicationInsights.Extensibility.Implementation;
 using Microsoft.AspNetCore.Hosting.Server;
@@ -45,6 +47,8 @@ public sealed class Program
             .AddSemanticKernelServices()
             .AddKernelMemoryServices();
 
+        builder.Services.AddSingleton<CustomWebScraper>();
+
         // Add SignalR as the real time relay service
         builder.Services.AddSignalR();
 
@@ -72,7 +76,15 @@ public sealed class Program
             {
                 options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
             });
-        builder.Services.AddHealthChecks();
+        builder.Services.AddHealthChecks()
+            .AddCheck<KernelMemoryHealthCheck>("kernelmemory_health");
+
+        // Add before calling builder.Build() - diagnostics
+        builder.Logging.ClearProviders();
+        builder.Logging.AddConsole();
+
+        // Configure specific logging for Kernel Memory components - diagnostics
+        builder.Logging.AddFilter("Microsoft.KernelMemory", LogLevel.Debug);
 
         // Configure middleware and endpoints
         WebApplication app = builder.Build();

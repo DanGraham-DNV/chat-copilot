@@ -79,15 +79,18 @@ services:
       - 6333:6333
     environment:
       - QDRANT__SERVICE__API_KEY=chat-copilot
-      - QDRANT__LOG_LEVEL=INFO
+      - QDRANT__LOG_LEVEL=DEBUG
+      - QDRANT__STORAGE__PATH=/qdrant/storage
+    volumes:
+      - C:/Users/DANGRA/source/repos/chat-copilot/tmp/qdrant:/qdrant/storage
   rabbitmq:
     image: rabbitmq:management
     ports:
       - 5672:5672
       - 15672:15672
     environment:
-      - RABBITMQ_DEFAULT_USER=chat-copilot
-      - RABBITMQ_DEFAULT_PASS=chat-copilot
+      - RABBITMQ_DEFAULT_USER=user
+      - RABBITMQ_DEFAULT_PASS=password
     healthcheck:
       test: rabbitmq-diagnostics check_port_connectivity
       interval: 10s

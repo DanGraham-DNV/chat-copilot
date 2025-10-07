@@ -11,22 +11,22 @@ import {
 } from '@fluentui/react-components';
 
 export const semanticKernelBrandRamp: BrandVariants = {
-    10: '#060103',
-    20: '#261018',
-    30: '#431426',
-    40: '#591732',
-    50: '#701A3E',
-    60: '#861F4B',
-    70: '#982C57',
-    80: '#A53E63',
-    90: '#B15070',
-    100: '#BC627E',
-    110: '#C6748B',
-    120: '#CF869A',
-    130: '#D898A8',
-    140: '#E0AAB7',
-    150: '#E8BCC6',
-    160: '#EFCFD6',
+    10: '#010406ff',
+    20: '#101c26ff',
+    30: '#142a43ff',
+    40: '#0F204Bff',
+    50: '#1a5870ff',
+    60: '#1f5d86ff',
+    70: '#2c6498ff',
+    80: '#3e7fa5ff',
+    90: '#508ab1ff',
+    100: '#6293bcff',
+    110: '#749ec6ff',
+    120: '#86a8cfff',
+    130: '#98bed8ff',
+    140: '#aac8e0ff',
+    150: '#bcd8e8ff',
+    160: '#cfe5efff',
 };
 
 export const semanticKernelLightTheme: Theme & { colorMeBackground: string } = {

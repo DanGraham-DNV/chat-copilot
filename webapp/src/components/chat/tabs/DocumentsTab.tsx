@@ -128,6 +128,12 @@ export const DocumentsTab: React.FC = () => {
     }, [importingDocuments, selectedId]);
 
     const { columns, rows } = useTable(resources);
+
+    // const columnSizingOptions = {
+    //     name: { minWidth: 120, idealWidth: 250, defaultWidth: 200 },
+    //     // You can add sizing for other columns if needed
+    // };
+
     return (
         <TabView
             title="Documents"

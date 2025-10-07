@@ -18,6 +18,7 @@
     <PackageReference Include="Microsoft.KernelMemory.MemoryDb.SQLServer" />
     <PackageReference Include="Microsoft.KernelMemory.Orchestration.AzureQueues" />
     <PackageReference Include="Microsoft.KernelMemory.Orchestration.RabbitMQ" />
+    <PackageReference Include="Microsoft.KernelMemory.Service.AspNetCore" />
     <PackageReference Include="Tesseract" />
   </ItemGroup>
 

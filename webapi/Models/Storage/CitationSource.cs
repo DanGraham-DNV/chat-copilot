@@ -27,6 +27,11 @@ public class CitationSource
     public string SourceName { get; set; } = string.Empty;
 
     /// <summary>
+    /// Url of the source, e.g. hyperlink.
+    /// </summary>
+    public string SourceUrl { get; set; } = string.Empty;
+
+    /// <summary>
     /// The snippet of the citation.
     /// </summary>
     public string Snippet { get; set; } = string.Empty;
@@ -46,10 +51,13 @@ public class CitationSource
             Link = citation.Link,
             SourceContentType = citation.SourceContentType,
             SourceName = citation.SourceName,
+            SourceUrl = citation.SourceUrl ?? string.Empty,
             Snippet = snippet,
             RelevanceScore = relevanceScore
         };
 
         return citationSource;
     }
+
+
 }

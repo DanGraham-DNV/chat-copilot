@@ -44,7 +44,8 @@ export async function basicBotResponses(page) {
 Summary: Tests if the title for the current chat can be changed  
 */
 export async function chatTitleChange(page) {
-    await util.loginAndCreateNewChat(page);
+    // await util.loginAndCreateNewChat(page);
+    await util.createNewChat(page);
 
     await page.getByTestId('editChatTitleButtonSimplified').click();
     await page.locator('input[type="text"]').fill('Copilot Unit Tests');

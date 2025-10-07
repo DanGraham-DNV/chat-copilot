@@ -75,8 +75,18 @@ export const CitationCards: React.FC<ICitationCardsProps> = ({ message }) => {
                                     {index + 1}
                                 </Badge>
                             }
-                            header={<Text weight="semibold">{citation.sourceName}</Text>}
-                            description={<Caption1>Relevance score: {citation.relevanceScore.toFixed(3)}</Caption1>}
+                            header={
+                                <Text weight="semibold">
+                                    {citation.sourceUrl ? (
+                                        <a href={citation.sourceUrl} target="_blank" rel="noopener noreferrer">
+                                            {citation.sourceUrl}
+                                        </a>
+                                    ) : (
+                                        citation.sourceName
+                                    )}
+                                </Text>
+                            }
+                            description={<Caption1>Relevance score: {citation.relevanceScore.toFixed(3)} </Caption1>}
                             action={
                                 <ToggleButton
                                     appearance="transparent"

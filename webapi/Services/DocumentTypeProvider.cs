@@ -25,6 +25,8 @@ public class DocumentTypeProvider
                 { FileExtensions.MsWordX, false },
                 { FileExtensions.Pdf, false },
                 { FileExtensions.PlainText, false },
+                { FileExtensions.Html, false },
+                { FileExtensions.Json, false },
                 { FileExtensions.ImageBmp, true },
                 { FileExtensions.ImageGif, true },
                 { FileExtensions.ImagePng, true },
